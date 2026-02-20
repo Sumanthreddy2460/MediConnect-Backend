@@ -6,6 +6,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "reports")
@@ -31,7 +32,7 @@ public class ReportSchema {
     private Integer outPatients;
 
     @Column(name = "generated_date")
-    private LocalDate generatedDate;
+    private LocalDateTime generatedDate;
 
     // --- Constructors ---
 
@@ -40,7 +41,7 @@ public class ReportSchema {
     }
 
     // All-Args Constructor
-    public ReportSchema(String id, String period, Integer rateRecovery, Integer rateReadmission, Integer inPatients, Integer outPatients, LocalDate generatedDate) {
+    public ReportSchema(String id, String period, Integer rateRecovery, Integer rateReadmission, Integer inPatients, Integer outPatients, LocalDateTime generatedDate) {
         this.id = id;
         this.period = period;
         this.rateRecovery = rateRecovery;
@@ -100,11 +101,11 @@ public class ReportSchema {
         this.outPatients = outPatients;
     }
 
-    public LocalDate getGeneratedDate() {
+    public LocalDateTime getGeneratedDate() {
         return generatedDate;
     }
 
-    public void setGeneratedDate(LocalDate generatedDate) {
+    public void setGeneratedDate(LocalDateTime generatedDate) {
         this.generatedDate = generatedDate;
     }
 }

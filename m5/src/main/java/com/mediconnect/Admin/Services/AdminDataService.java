@@ -137,7 +137,7 @@ public class AdminDataService {
 
         // 4. SAVE TO LOCAL DB
         reportSchema.setId("RPT-" + randomNum);
-        reportSchema.setGeneratedDate(LocalDate.now());
+        reportSchema.setGeneratedDate(LocalDateTime.now());
         reportSchema.setInPatients(Math.toIntExact(admitted));
         reportSchema.setOutPatients(Math.toIntExact(discharged));
         reportSchema.setRateRecovery((int) Math.round(recRate));
@@ -240,12 +240,13 @@ public class AdminDataService {
             
             for (Map<String, Object> row : diagnosisData) {
                 String diseaseName = (String) row.get("disease");
+                Long count = ((Number) row.get("count")).longValue();
                 
                 if (diseaseName != null && !diseaseName.isEmpty() && !"null".equals(diseaseName)) {
                     // Apply department filter (check if disease relates to department)
                     if (department.equals("all") || diseaseMatchesDepartment(diseaseName, department)) {
-                        double rate = Math.round(overallReadmissionRate * 10.0) / 10.0;
-                        diseaseStats.add(new AnalyticsResponseDto.DiseaseReadmissionTrendDto(diseaseName, rate));
+//                        double rate = Math.round(overallReadmissionRate * 10.0) / 10.0;
+                        diseaseStats.add(new AnalyticsResponseDto.DiseaseReadmissionTrendDto(diseaseName, count));
                     }
                 }
             }
@@ -255,17 +256,17 @@ public class AdminDataService {
                 diseaseStats = diseaseStats.subList(0, 10);
             }
 
-            // Add insights about filters applied
-            insights.add("Showing data for " + getPeriodLabel(period));
-            if (!patientType.equals("all")) {
-                insights.add("Filtered by patient type: " + patientType.toUpperCase());
-            }
-            if (!department.equals("all")) {
-                insights.add("Filtered by department: " + department);
-            }
-            if (!metric.equals("all")) {
-                insights.add("Showing only " + metric + " metrics");
-            }
+//            // Add insights about filters applied
+//            insights.add("Showing data for " + getPeriodLabel(period));
+//            if (!patientType.equals("all")) {
+//                insights.add("Filtered by patient type: " + patientType.toUpperCase());
+//            }
+//            if (!department.equals("all")) {
+//                insights.add("Filtered by department: " + department);
+//            }
+//            if (!metric.equals("all")) {
+//                insights.add("Showing only " + metric + " metrics");
+//            }
 
         } catch (Exception e) {
             insights.add("Error fetching analytics: " + e.getMessage());
@@ -274,8 +275,8 @@ public class AdminDataService {
         return new AnalyticsResponseDto(
                 recoveryTrend,
                 inOutTrend,
-                diseaseStats,
-                insights
+                diseaseStats
+
         );
     }
 
@@ -368,10 +369,6 @@ public class AdminDataService {
     }
 
     public List<ReportSchema> getAllReports() {
-        return reportRepository.findAll();
-    }
-
-    public Optional<ReportSchema> getReportById(String id) {
-        return reportRepository.findById(id);
+        return reportRepository.findAllByOrderByGeneratedDateDesc();
     }
 }

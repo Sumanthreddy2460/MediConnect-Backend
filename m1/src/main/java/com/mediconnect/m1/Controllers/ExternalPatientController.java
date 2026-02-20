@@ -58,6 +58,7 @@ public class ExternalPatientController {
         newPatient.setDob(request.getDob());
         newPatient.setGender(request.getGender());
         newPatient.setPhone(request.getPhone());
+        newPatient.setBloodGroup(request.getBloodGroup());
     newPatient.setInsurancePolicy(request.getInsurancePolicy());
         newPatient.setUser(parentUser);
         newPatient.setPrimary(false);

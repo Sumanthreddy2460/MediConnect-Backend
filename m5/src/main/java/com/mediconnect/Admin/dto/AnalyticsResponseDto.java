@@ -6,7 +6,6 @@ public class AnalyticsResponseDto {
     private List<RecoveryReadmissionTrendDto> recoveryVsReadmissionTrend;
     private List<InOutTrendDto> inVsOutTrend;
     private List<DiseaseReadmissionTrendDto> readmissionByDisease;
-    private List<String> insights;
 
 
     // --- Constructors ---
@@ -14,12 +13,10 @@ public class AnalyticsResponseDto {
 
     public AnalyticsResponseDto(List<RecoveryReadmissionTrendDto> recoveryVsReadmissionTrend,
                                 List<InOutTrendDto> inVsOutTrend,
-                                List<DiseaseReadmissionTrendDto> readmissionByDisease,
-                                List<String> insights) {
+                                List<DiseaseReadmissionTrendDto> readmissionByDisease) {
         this.recoveryVsReadmissionTrend = recoveryVsReadmissionTrend;
         this.inVsOutTrend = inVsOutTrend;
         this.readmissionByDisease = readmissionByDisease;
-        this.insights = insights;
     }
 
     // --- Getters and Setters ---
@@ -47,13 +44,7 @@ public class AnalyticsResponseDto {
         this.readmissionByDisease = readmissionByDisease;
     }
 
-    public List<String> getInsights() {
-        return insights;
-    }
 
-    public void setInsights(List<String> insights) {
-        this.insights = insights;
-    }
 
     // ==========================================
     // INNER DTO CLASSES (For JSON Structure)

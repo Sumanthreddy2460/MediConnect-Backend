@@ -48,6 +48,7 @@ public class AppointmentController {
         appointmentService.bookAppointment(userId,patientUserID,request);
         return ResponseEntity.ok("Appointment booked successfully");
     }
+
     @GetMapping
     public ResponseEntity<?> Appointments(@RequestParam Long userId){
         return ResponseEntity.ok(appointmentService.getAppointmentsByUser(userId));

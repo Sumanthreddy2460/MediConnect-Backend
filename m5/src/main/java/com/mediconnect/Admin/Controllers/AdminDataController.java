@@ -32,16 +32,19 @@ public class AdminDataController {
 
     @GetMapping("/dashboard")
     public ResponseEntity<DashboardDataResponse> getDashboardStats() {
-
         // Call the service to aggregate all data
         DashboardDataResponse dashboardData = adminService.getFullDashboardStats();
-
-
         return ResponseEntity.ok(dashboardData);
     }
 
     @PostMapping("/Analytics")
     public ResponseEntity<AnalyticsResponseDto> AnalyticsData(@RequestBody AnalyticsRequestDto request){
-        return ResponseEntity.ok(adminService.getAnalyticsData(request.getPeriod(),request.getPatientType(),request.getDepartment(),request.getMetric())) ;
+        return ResponseEntity.ok
+                (adminService.
+                        getAnalyticsData(
+                            request.getPeriod(),
+                            request.getPatientType(),
+                            request.getDepartment(),
+                            request.getMetric())) ;
     }
 }

@@ -8,6 +8,8 @@ public class PatientDTO {
     private String gender;
     private Long userId; // The ID of the primary account holder
     private String phone;
+    private String bloodGroup;
+
     private String insurancePolicy;
 
     // --- Constructors ---
@@ -15,12 +17,13 @@ public class PatientDTO {
     public PatientDTO() {
     }
 
-    public PatientDTO(String fullName, LocalDate dob, String gender, Long userId, String phone, String insurancePolicy) {
+    public PatientDTO(String fullName, LocalDate dob, String gender, Long userId, String phone, String bloodGroup ,String insurancePolicy) {
         this.fullName = fullName;
         this.dob = dob;
         this.gender = gender;
         this.userId = userId;
         this.phone = phone;
+        this.bloodGroup = bloodGroup;
         this.insurancePolicy = insurancePolicy;
     }
 
@@ -65,6 +68,12 @@ public class PatientDTO {
     public void setPhone(String phone) {
         this.phone = phone;
     }
+
+    public String getBloodGroup() {
+        return bloodGroup;
+    }
+
+    public void setBloodGroup(String bloodGroup){ this.bloodGroup = bloodGroup;}
 
     public String getInsurancePolicy() {
         return insurancePolicy;

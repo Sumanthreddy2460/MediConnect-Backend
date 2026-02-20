@@ -14,20 +14,12 @@ import java.util.Map;
 @Repository
 public interface AppointmentRepository extends JpaRepository<Appointment, Long> {
 
-    // 1️⃣ FIXED: Entity field is 'patient', not 'patientID'
-    List<Appointment> findByPatient(Long patientId);
 
     // 2️⃣ FIXED: Entity field is 'bookedBy' (Long), not a User object
     List<Appointment> findByBookedBy(Long bookedById);
 
-    // 3️⃣ FIXED: Entity field is 'patient', not 'patientId'
-    List<Appointment> findByPatientAndAppointmentDate(Long patientId, LocalDate appointmentDate);
-
     // 4️⃣ Checks if a slot is booked (Spring Data traverses 'doctor' -> 'id' automatically)
     boolean existsByDoctorIdAndAppointmentDateAndTimeSlot(Long doctorId, LocalDate appointmentDate, String timeSlot);
-
-    // 5️⃣ Get appointments for a doctor
-    List<Appointment> findByDoctorIdAndAppointmentDate(Long doctorId, LocalDate appointmentDate);
 
     List<Appointment> findByDoctorId(Long doctorId);
 
@@ -36,15 +28,6 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Long> 
     // FIXED: 'a.doctor' is an Object, ':doctorId' is a Long. Use 'a.doctor.id'
     @Query("SELECT DISTINCT a.patient FROM Appointment a WHERE a.doctor.id = :doctorId")
     List<Long> findDistinctPatientIdsByDoctorId(@Param("doctorId") Long doctorId);
-
-    // FIXED: 'a.doctor' vs ':doctorId'. Use 'a.doctor.id'
-    @Query("SELECT COUNT(a) > 0 FROM Appointment a " +
-            "WHERE a.patient = :patientId " +
-            "AND a.doctor.id = :doctorId " +
-            "AND a.appointmentDate > :cutoffDate")
-    boolean existsRecentAppointment(@Param("patientId") Long patientId,
-                                    @Param("doctorId") Long doctorId,
-                                    @Param("cutoffDate") LocalDate cutoffDate);
 
     long countByVisitNature(VisitNature visitNature);
 

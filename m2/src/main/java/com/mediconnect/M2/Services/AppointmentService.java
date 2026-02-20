@@ -55,8 +55,10 @@ public class AppointmentService {
                 request.getPatientGender(),
         userId, // Link to parent user
         request.getPatientPhone(),
+        request.getBloodGroup(),
         request.getInsurancePolicy()
         );
+
 
         Long patientId;
         try {
@@ -136,31 +138,6 @@ public class AppointmentService {
         }).toList();
     }
 
-//    public List<AppointmentForDoctorResponse> getAppointmentsByDoctor(Long doctorId) {
-//        System.out.println(doctorId);
-//        if (!doctorRepository.existsById(doctorId)) {
-//            throw new ResourceNotFoundException("Doctor " + doctorId + " not found");
-//        }
-//
-//        List<Appointment> appointments = appointmentRepository.findByDoctorId(doctorId);
-//        System.out.println("GOT APPOINTMENT DETAILS NOW GETTING PATIENTS");
-//        System.out.println(appointments);
-//
-//        return appointments.stream().map(app -> {
-//            // NETWORK CALL: Fetch Patient Name from Module 1
-//            PatientDTO patientDto = patientClient.getPatientDetails(app.getPatient());
-//            System.out.println("GOT PATIENT DETAILS");
-//
-//            return new AppointmentForDoctorResponse(
-//                    patientDto.getFullName(), // <--- USE DTO DATA
-//                    app.getAppointmentDate().toString(),
-//                    app.getTimeSlot(),
-//                    (app.getMode() != null ? app.getMode().name() : "UNKNOWN"),
-//                    app.getStatus().name(),
-//                    app.getId()
-//            );
-//        }).toList();
-//    }
 
     public List<AppointmentForDoctorResponse> getAppointmentsByDoctor(Long doctorId) {
         System.out.println("Doctor ID requested: " + doctorId);

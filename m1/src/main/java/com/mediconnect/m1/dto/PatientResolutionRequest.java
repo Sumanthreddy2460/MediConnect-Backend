@@ -10,6 +10,7 @@ public class PatientResolutionRequest {
     private LocalDate dob;
     private Gender gender;
     private String phone;
+    private String bloodGroup;
     private String insurancePolicy;
 
     // Default Constructor
@@ -67,6 +68,13 @@ public class PatientResolutionRequest {
     public void setPhone(String phone) {
         this.phone = phone;
     }
+
+
+    public String getBloodGroup() {
+        return bloodGroup;
+    }
+
+    public void setBloodGroup(String bloodGroup){ this.bloodGroup = bloodGroup;}
 
     public String getInsurancePolicy() {
         return insurancePolicy;

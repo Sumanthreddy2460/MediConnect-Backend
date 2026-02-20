@@ -15,7 +15,9 @@ public class AppointmentRequest {
     private String patientPhone;
     private String patientGender;
     private LocalDate patientDob;
+    private String bloodGroup;
     private String insurancePolicy;
+
 
     // --- Getters and Setters ---
 
@@ -90,6 +92,12 @@ public class AppointmentRequest {
     public void setPatientDob(LocalDate patientDob) {
         this.patientDob = patientDob;
     }
+
+    public String getBloodGroup() {
+        return bloodGroup;
+    }
+
+    public void setBloodGroup(String bloodGroup){ this.bloodGroup = bloodGroup;}
 
     public String getInsurancePolicy() {
         return insurancePolicy;

@@ -32,7 +32,6 @@ public interface EhrRecordRepository extends JpaRepository<EhrRecord, Long> {
     Double getRecoveryRate();
 
     // 3. BAR CHART: Patient Status Distribution
-    // FIXED: sub.patientId -> sub.patient
     @Query("SELECT new map(CAST(e.patientStatus AS string) as key, COUNT(e) as value) " +
             "FROM EhrRecord e " +
             "WHERE e.id = (" +
@@ -68,6 +67,7 @@ public interface EhrRecordRepository extends JpaRepository<EhrRecord, Long> {
             "ORDER BY MONTH(created_at)", nativeQuery = true)
     List<Map<String, Object>> getMonthlyDischarged();
 
+
     // 7. DISEASE/DIAGNOSIS DISTRIBUTION
     @Query(value = "SELECT JSON_UNQUOTE(JSON_EXTRACT(description, '$.diagnosisName')) as disease, " +
             "COUNT(*) as count " +
@@ -91,10 +91,4 @@ public interface EhrRecordRepository extends JpaRepository<EhrRecord, Long> {
 
     @Query("SELECT COUNT(e) FROM EhrRecord e WHERE e.createdAt BETWEEN :start AND :end")
     long countTotalByDateRange(@Param("start") LocalDateTime start, @Param("end") LocalDateTime end);
-
-    // 6. LATEST RECORDS BATCH FETCH
-    // FIXED: e.patientId -> e.patient
-    @Query("SELECT e FROM EhrRecord e WHERE e.patient IN :patientIds " +
-            "AND e.createdAt = (SELECT MAX(e2.createdAt) FROM EhrRecord e2 WHERE e2.patient = e.patient)")
-    List<EhrRecord> findLatestRecordsByPatientIds(@Param("patientIds") List<Long> patientIds);
 }
